@@ -20,6 +20,14 @@ jobs:
         uses: SichangHe/pdf2htmlEX-action@v0.0.2
         with:
           arguments: --decompose-ligature 1 cv.pdf index.html
+      - name: Name the page and make it fit phones
+        # pdf2htmlEX leaves the title empty; a page of the PDF is 612 px wide.
+        run: |
+          sudo sed -i \
+            -e 's|<title></title>|<title>CV - Steven Hé (Sīchàng)</title><meta name="viewport" content="width=device-width"><link rel="icon" href="/favicon.svg">|' \
+            -e 's|</head>|<style>@media screen and (max-width: 900px) { #sidebar { display: none } #sidebar.opened + #page-container { left: 0 } } @media screen and (max-width: 640px) { #page-container { zoom: calc(100vw / 640px) } }</style></head>|' \
+            index.html
+          grep -q '<title>CV' index.html
       - name: Configure git
         run: |
           git config --global user.name "SichangHe"
