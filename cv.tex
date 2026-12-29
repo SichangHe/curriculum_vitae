@@ -1,0 +1,526 @@
+% Based on https://github.com/fizixmastr
+
+\documentclass[letterpaper,11pt]{article}
+\usepackage[margin=0.5in,bottom=1in,footskip=0.5in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+% agent-added: Libertinus Serif via XeLaTeX (fontspec); word space widened by a third, to Computer Modern's width
+\usepackage{fontspec}
+\setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,
+    BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,
+    WordSpace=1.33,Numbers=Lining]
+% agent-added: draw every digit 0-9 and % 10% larger (Libertinus digits are short), keeping bold/italic
+\def\digitscale{1.1}
+\newfontfamily\digitfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,
+    BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,
+    Numbers=Lining,Scale=\digitscale]
+\XeTeXinterchartokenstate=1
+\newXeTeXintercharclass\DigitClass
+\count255=`0 \loop\XeTeXcharclass\count255=\DigitClass\ifnum\count255<`9 \advance\count255 by 1 \repeat
+\XeTeXcharclass`\%=\DigitClass
+\XeTeXinterchartoks 0 \DigitClass = {\begingroup\digitfont}
+\XeTeXinterchartoks 4095 \DigitClass = {\begingroup\digitfont}
+\XeTeXinterchartoks \DigitClass 0 = {\endgroup}
+\XeTeXinterchartoks \DigitClass 4095 = {\endgroup}
+% Libertinus mangles the LaTeX logo; typeset it in Latin Modern (Computer Modern's XeLaTeX version).
+\let\origLaTeX\LaTeX
+\renewcommand{\LaTeX}{{\fontfamily{lmr}\selectfont\origLaTeX}}
+
+\usepackage{relsize}
+\newcommand{\biG}[1]{{\relscale{1.1}#1}}
+\newcommand{\first}{1\textsuperscript{st}}
+
+\usepackage{color}
+\definecolor{light}{rgb}{0.25, 0.25, 0.25}
+\def\light#1{{\color{light}#1}}
+
+\newcommand{\myname}{Sichang\bibnamedelima ``Steven'' He}
+
+\usepackage{lastpage}
+\usepackage{fancyhdr}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\light{\myname{} \ $\vert{}$ \ University of Southern California}}
+\fancyfoot[R]{\light{Page} \thepage{} \light{of \pageref{LastPage}}}
+\pagestyle{fancy}
+
+\usepackage[
+    maxbibnames=99, % Show all authors.
+    sorting=ydnt, % Reverse chronological.
+    refsection=section
+]{biblatex}
+\addbibresource{cv.bib}
+\renewbibmacro{in:}{}% agent: drop "In:" before venues
+% Link each title to its URL instead of printing the URL.
+\ExecuteBibliographyOptions{url=false,doi=false,eprint=false}
+\DeclareFieldFormat{title}{\iffieldundef{url}{\mkbibemph{#1}}{\uhref{\strfield{url}}{\mkbibemph{#1}}}}
+\DeclareFieldFormat[inproceedings,misc,article]{title}{\iffieldundef{url}{#1}{\uhref{\strfield{url}}{#1}}}
+% Make my name bold: https://tex.stackexchange.com/a/327046/294006
+\newcommand*{\boldname}[4]{
+    \def\lastname{#1}
+    \def\firstname{#2}
+    \def\firstinit{#3}
+    \def\altfirstname{#4}
+}
+\renewcommand{\mkbibnamegiven}[1]{% agent: % stops line ends adding spaces around names
+    \ifboolexpr{
+        (
+            test {\ifdefequal{\firstname}{\namepartgiven}} or
+            test {\ifstrequal{\altfirstname}{\namepartgiven}} or
+            test {\ifdefequal{\firstinit}{\namepartgiven}}
+        ) and test {\ifdefequal{\lastname}{\namepartfamily}}
+    }{\mkbibbold{#1}}{#1}%
+}
+\renewcommand{\mkbibnamefamily}[1]{%
+    \ifboolexpr{
+        (
+            test {\ifdefequal{\firstname}{\namepartgiven}} or
+            test {\ifstrequal{\altfirstname}{\namepartgiven}} or
+            test {\ifdefequal{\firstinit}{\namepartgiven}}
+        ) and test {\ifdefequal{\lastname}{\namepartfamily}}
+    }{\mkbibbold{#1}}{#1}%
+}
+\boldname{He}{Sichang}{Sichang\bibnamedelima Steven}{S.}
+
+\setlength{\tabcolsep}{0em}
+
+% Sections formatting
+\titleformat{\section}{\scshape\raggedright\large}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0em}{1.1em}{0.25em}
+\setlist[itemize]{
+  parsep=0em,
+  partopsep=0em
+}
+% agent-added: • for items, – for sub-items (levels 2 and 3, since item lists sit inside the heading list)
+\setlist[itemize,2]{label=\textbullet}
+\setlist[itemize,3]{label=\raisebox{0.15ex}{\scriptsize\textopenbullet}}
+
+\newcommand{\CVItem}[1]{
+  \item{\small
+    {#1}
+  }
+}
+
+\newcommand{\CVSubheadingFrame}[1]{
+  \item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        #1
+    \end{tabular*}
+}
+
+\newcommand{\CVSubheading}[4]{\CVSubheadingFrame
+    {\textbf{#1} & #2 \\
+        \small#3 & #4 \\
+    }}
+
+\newcommand{\CVSubHeadingListStart}{\begin{itemize}[leftmargin=1.2em, label={}]}
+\newcommand{\CVSubHeadingListEnd}{\end{itemize}}
+\newcommand{\CVItemListStart}{\begin{itemize}}
+\newcommand{\CVItemListEnd}{\end{itemize}}
+
+\definecolor{darkbluepurple}{rgb}{0.125, 0, 0.5}
+\newcommand{\uhref}[2]{\href{#1}{\textcolor{darkbluepurple}{#2}}}
+
+% 🤖 Agent edit commands, as in the DeGenTWeb paper (its docs/writing/agent_markup.md):
+% \agentadd{new text}, \agentdel{removed text}. Questions go to the human by message, not here.
+% A macro follows a word directly; the separating space goes inside it.
+% ===== Review mode switch (ONE line): inline = show agent edits; final = clean CV.
+% Set final before pushing: the deploy builds whatever this says.
+\def\reviewmode{final}
+\definecolor{agentaddcolor}{RGB}{0,120,60}
+\definecolor{agentdelcolor}{RGB}{150,96,96}
+\def\reviewmodetmp{final}
+\ifx\reviewmode\reviewmodetmp
+    \protected\long\def\agentadd#1{#1}
+    \protected\long\def\agentdel#1{}
+\else
+    % {} stops \color from eating the leading space inside the argument
+    \protected\long\def\agentadd#1{{\color{agentaddcolor}{}#1}}
+    \protected\long\def\agentdel#1{{\color{agentdelcolor}{}#1}}
+\fi
+
+\begin{document}
+
+\noindent
+\textbf{\Huge \myname{}}\hfill
+\uhref{mailto:sichangh@usc.edu}
+{\small sichangh@usc.edu}\\[0.25em]
+Ph.D. Student in Computer Science\hfill
+{\small
+    \uhref{https://github.com/SichangHe}{GitHub} \&
+    \uhref{https://www.youtube.com/@sichanghe}{YouTube} @SichangHe
+}\\
+Networked Systems Lab (NSL), University of Southern California\hfill
+{\small \uhref{https://sichanghe.github.io/}{sichanghe.github.io}}\\[0.3em]
+{\small Formal verification and systems problems of the web that impact ordinary
+    people. Built large-scale Internet measurements.}
+
+\section{Education}
+\CVSubHeadingListStart
+
+\CVSubheadingFrame
+{\textbf{University of Southern California (USC)}&
+    Aug. 2024 -- 2029 (Est.)\quad Los Angeles, CA\\
+    \small Ph.D. in Computer Science (CS)&
+    Advisor: \uhref{https://www.harsha.usc.edu/}{Harsha V. Madhyastha}\\
+}
+\CVItemListStart
+\CVItem
+{Also work with \uhref{https://govindan.usc.edu/}{Ramesh Govindan}.}
+\CVItem
+{Select courses with projects:
+    \begin{itemize}
+        \item Advanced Computer Networking (A+):
+        \uhref{https://github.com/SichangHe/JSphere}{JSphere}:
+        measure webpages' browser API calls to classify JavaScript.
+    \end{itemize}
+    \begin{itemize}
+        \item Advanced NLP (A):
+            Reproduced
+            \uhref{https://aclanthology.org/2024.emnlp-main.971/}{an EMNLP LLM
+            detection paper} and challenged its generalizability.
+    \end{itemize}
+}
+\CVItemListEnd
+
+\CVSubheadingFrame
+{\textbf{Duke Kunshan University (DKU) \& Duke University Dual Degree}&
+    Aug. 2020 -- May 2024\\
+    \small B.S. in Data Science (by DKU) \&&
+    Kunshan, China \&\\
+    \small \uhref{https://github.com/SichangHe/sichanghe.github.io/files/15386186/duke_diploma.pdf}
+    {B.S. in Interdisciplinary Studies} (Subplan: Data Science, by Duke)&
+    Durham, NC
+}
+\CVItemListStart
+\CVItem
+{Completed most required courses for CS and Mathematics majors.
+}
+\CVItem
+{Select courses with projects:
+    \begin{itemize}
+        \item Computer Network Architecture (A+):
+        async \uhref{https://github.com/SichangHe/CS311}{TCP server and
+            client in
+            Elixir and CLI REPL shell in Rust}.
+
+        \item Data Acquisition and Visualization (A):
+        \uhref{https://github.com/SichangHe/STATS401_final_project}{Poster
+            using D3.js, Svelte, and TypeScript}.
+
+        \item Computer Organization and Programming (A+, at Duke):
+        Binary search tree in MIPS assembly and ring buffer in C;
+        5th place in PizzaCalc assembly length optimization competition
+        (68 lines).
+
+        \item Numerical Analysis (A+); Intro Abstract Algebra (at Duke),
+        Complex Analysis (A).
+    \end{itemize}
+}
+\CVItemListEnd
+
+\CVSubheadingFrame
+{\textbf{Zhixin High School}&
+    Aug. 2017 -- Jun. 2020\quad Guangzhou, China\\
+}
+\CVItemListStart
+\CVItem
+{Chemistry Olympiad competition team; Biology Olympiad competition team.
+}
+\CVItemListEnd
+
+\CVSubHeadingListEnd
+
+\begin{refsection}
+    \nocite{he2025poster}
+    \nocite{he2024rpslyzer}
+    \nocite{he2024fedkit}
+    \printbibliography[title=Publications]
+\end{refsection}
+
+\begin{refsection}
+    \nocite{he2026degentweb}
+    \printbibliography[title=In Progress]
+\end{refsection}
+
+\section{Research Experience}
+\CVSubHeadingListStart
+\CVSubheading {Research Assistant}{Aug.
+2024 -- present} {\uhref{https://nsl.usc.edu/}{Networked Systems Lab}, USC}
+{Advisor: \uhref{https://www.harsha.usc.edu/}{Harsha V. Madhyastha}}
+\CVItemListStart
+\CVItem {\textbf{How much of the web is now written by LLMs?}
+    Single-handedly built the \first{} rigorous measurement to answer it:
+    about 1 in 5 websites archived in early 2026 are mostly AI-written.
+    Substantiated the folk wisdom surrounding the use of
+    LLMs online with a large, representative sample of 135k websites.
+    \begin{itemize}
+        \item Built DeGenTWeb, an accurate and scalable detector for
+        websites whose textual content is dominated by LLMs.
+        \item Achieved an ultra low 90th-percentile false positive rate of
+        0.12\% on 6k baseline websites (90k webpages).
+        \item Flagged 21\% of 117k Common Crawl websites and 14\% of
+        18k websites from Bing search results.
+        \item Substantiated the claim that the use of LLM text grew with
+        hard evidence.
+        \item Identified clear financial incentives for websites dominated by
+        LLM texts, mainly ads and affiliate links.
+    \end{itemize}
+}
+\CVItem {Surveyed usage, weakness, and extensions of the Coalition for
+    Content Provenance and Authenticity (C2PA).
+}
+\CVItemListEnd
+
+\CVSubheading {Agentic Formal Verification for Rust/Verus}{Jun.
+2026 -- Oct. 2026}
+{\uhref{https://www.businesswire.com/news/home/20260205795947/en/CORRECTING-and-REPLACING-Backed-by-OpenAI-Tesla-and-SpaceX-Investors-Midas-Is-Building-Mathematical-Infrastructure-to-Secure-AI-Systems}{Midas
+Intelligence Inc.} (math-for-AI startup), San Francisco (Remote)}{}
+\CVItemListStart
+\CVItem {\textbf{Invented the company's software story:}
+    achieve both development velocity and reliability via agents and
+    \uhref{https://github.com/verus-lang/verus}{Verus}.
+}
+\CVItem {Led and single-handedly established the company's software division.
+    Reported directly to the president and the CEO.
+}
+\CVItem
+{Created \uhref{https://crates.io/crates/midas-lex}{Midas Lex},
+    a tool that guides agents to write Verus specifications and proofs.
+}
+\CVItem {Found bugs in popular open source Rust projects like
+    \uhref{https://github.com/uutils/coreutils/issues/13703}{uutils coreutils}.
+    Built benchmarks of unsolved Verus tasks.
+}
+\CVItemListEnd
+
+\CVSubheading {Independent research, \uhref
+    {https://github.com/SichangHe/internet_route_verification}
+    {Internet Route Verification}
+}{Apr.
+2023 -- May 2024} {Federal University of Minas Gerais, Brazil (Remote)}
+{Advisor: \uhref{https://cunha.github.io/about/}{Italo Cunha}}
+\CVItemListStart
+\CVItem {\textbf{Does Internet traffic follow the rules that
+networks publicly declare?}
+    Conducted one of the most thorough checks,
+    covering all public routing policies in
+    the Internet Routing Registry (IRR).
+    The IRR underpins much of the Internet, is used to guide public peering,
+    help troubleshoot routing issue, and avoid routing misconfiguration and
+    attacks that can cause global Internet outages.
+}
+\CVItem {Single-handedly built RPSLyzer, the \first{} operational interpreter to
+    parse 99.99\% of all 7\,GB of routing policies in the IRR in
+    the Routing Policy Specification Language (RPSL), and
+    the \first{} thorough checker for whether real,
+    observed Border Gateway Protocol (BGP)
+    routes follow these policies per IETF RFC 2622 and RFC 4012.
+    \begin{itemize}
+        \item Checked a massive sum of 779M BGP routes from 60 RIPE RIS and
+        RouteViews collectors, in 3\,hr with 2\,GB of RAM.
+        \item RPSLyzer correctly parses intricate RPSL constructs,
+        including advanced set operations and a custom regex.
+        \item Characterized the policies of 78,701 autonomous systems (ASes).
+        Found a wide variation in RPSL usage: several ASes declare thousands of
+        policies, while 53\% declare none at all.
+    \end{itemize}
+}
+\CVItem {Checked and analyzed whether
+observed interdomain routes match routing policies with RPSLyzer;
+    identified common RPSL usage patterns and usage mistakes.
+    \begin{itemize}
+        \item Found that 40\% of interconnections in
+        observed BGP routes cannot be verified due to missing policies.
+        \item Incorporated CAIDA AS relationship data to
+        improve verification coverage by 19 percentage points.
+        \item Provided tooling to verify routes against the RPSL,
+        helping improve interdomain routing security.
+        \item Identified and implemented checks for 6 major explanations for
+        why routes fail to match the relevant RPSL.
+    \end{itemize}
+}
+% TODO: network datasets (PeeringDB)
+% TODO: Try to expand the networking/ lexing/ RPSL semantics.
+\CVItemListEnd
+
+\CVSubheading {Research Assistant, Mobile Federated Learning (FL)} {Mar.
+2023 -- May 2024} {\uhref{https://github.com/FedCampus}{The FedCampus Team},
+    EdgeIntelligence Lab, DKU
+}{Advisor: \uhref{https://luobing1008.github.io/}{Bing Luo}}
+\CVItemListStart
+\CVItem {\textbf{Can phones train AI together, use private on-device data but
+    never upload them?}
+    Authored \uhref{https://github.com/FedCampus/FedKit}{the FedKit SDKs},
+    the \first{} practical way to do this through
+    real-world FL experiments across Android and iOS devices, which
+    enables training shared ML models collaboratively without sharing private
+    data on phones.
+    \begin{itemize}
+    \item Streamlined research: automatically converted model formats and
+    pushed models directly onto the phones.
+    \end{itemize}
+}
+\CVItem {Wrote the official
+\uhref{https://github.com/flwrlabs/flower/pull/2062}{Android Kotlin example for
+Flower}, the popular FL framework by a Y Combinator startup founded by
+Cambridge University researchers.
+Consequently, got invited to speak at the Flower AI Summit.
+    \begin{itemize}
+        \item Helped correct the iOS example after finding that
+        \uhref{https://github.com/flwrlabs/flower/issues/2284}{it was not
+        training}.
+    \end{itemize}
+}
+\CVItem {Led a team of 6 to develop
+    \uhref{https://github.com/FedCampus/FedCampus_Flutter}{the FedCampus app},
+    an Android \& iOS app that leverages personal health data from
+    over 100 participants to conduct real-world FL and
+    federated analytics experiments on campus.
+    \begin{itemize}
+        \item Mentored the team, 4 undergrads and 1 M.Eng. student;
+        interviewed and recruited 2 of whom.
+        \item Investigated and led core technology adoption, including Flower,
+        Kotlin, and Flutter.
+    \end{itemize}
+}
+\CVItemListEnd
+
+\CVSubheading
+{Research Assistant, Search Engine Research}{Dec. 2021 -- May 2023}
+{The Search So Team, DKU}{Advisor: Jiang Long}
+\CVItemListStart
+\CVItem
+{Developed a feature-rich \uhref{https://github.com/SichangHe/scraper}
+    {open source web scraper} in async Rust to scrape DKU and
+    Duke intranet sites.
+}
+\CVItem
+{Improved backend HTML processing, frontend interface, and version control.
+}
+\CVItemListEnd
+\CVSubHeadingListEnd
+
+\begin{refsection}
+    \nocite{luo2024fedcampus}
+    \printbibliography[title=Invited Talks]
+\end{refsection}
+
+\section{Teaching Experience}
+\CVSubHeadingListStart
+\CVSubheadingFrame
+{\textbf{Teaching Assistant, Introduction to Programming, DKU}&
+    Nov. 2021 -- Mar. 2022
+}
+\CVItemListStart
+\CVItem
+{Hosted weekly lab sessions; created the course's first
+    \uhref{https://www.youtube.com/watch?v=yiL-ULPBkvE}{video tutorial on
+        development environment setup}.
+}
+\CVItemListEnd
+
+\CVSubheadingFrame
+{\textbf{Math \& CompSci. Tutor, Academic Resource Center, DKU}&
+    May 2021 -- May 2022
+}
+\CVItemListStart
+\CVItem
+{Obtained \uhref
+    {https://github.com/SichangHe/curriculum_vitae/files/11665403/CRLA_certificate.pdf}
+    {CRLA's International Tutor Training Program Certification,
+        Level I%
+    }.}
+\CVItemListEnd
+\CVSubHeadingListEnd
+
+\section{Service}
+\begin{itemize}
+    \item Reviewer, IEEE Transactions on Network and Service Management
+    (TNSM), 2 manuscripts\hfill 2026
+\end{itemize}
+
+\section{Awards}
+\begin{itemize}
+    \item ACM Internet Measurement Conference (IMC) Travel Grant (Sep. 2025)
+    \item ACM Internet Measurement Conference (IMC) Student Travel Grant (Aug. 2024)
+    \item \uhref{https://github.com/SichangHe/curriculum_vitae/files/15110729/scholar_athelete_award_DKU_running_club.pdf}
+    {Senior Scholar-Athlete Award} through the Running Club,
+    DKU Athletics (Apr. 2024)
+
+    \item Silver Medal, International Genetically Engineered Machine (iGEM)
+    2022 DKU Team (Oct. 2022)\\{\small
+    Developed \uhref{https://github.com/SichangHe/igem-2022-dku-backup}
+    {the team wiki} solely; helped non-technical members adopt Git;
+    validated protein designs with modeling software.
+    }
+    \item Dean's List (Spring 2021) \&
+    Dean's List with Distinction (Fall 2021, Fall 2022, Spring 2023),
+    DKU
+    \item Chancellor's Scholarship \& UGRD Entrance Scholarship, DKU
+    (merit-based, Fall 2020 -- Spring 2024)
+\end{itemize}
+
+\section{Side Projects}
+\CVSubHeadingListStart
+\CVSubheadingFrame
+{\textbf{Open Source Developer \& Maintainer of Rust Libraries}&
+    Nov. 2022 -- present
+}
+\CVItemListStart
+\CVItem
+{\uhref{https://github.com/lzanini/mdbook-katex}{mdBook-KaTeX}, a math expression preprocessor for
+    \uhref{https://github.com/rust-lang/mdBook}{mdBook} with
+    over 200k downloads on crates.io.
+    \uhref{https://github.com/lzanini/mdbook-KaTeX/issues/37}{Took over
+    maintainership} when it was unmaintained.
+    Resolved 20+ old issues, added features, improved speed 10$\times$.
+}
+\CVItem
+{Contributed to
+    \uhref{https://github.com/rust-lang/mdBook}{mdBook},
+    \uhref{https://github.com/cargo-bins/cargo-binstall}{cargo-binstall},
+    \uhref{https://github.com/Byron/pulldown-cmark-to-cmark}{pulldown-cmark-to-cmark},
+    and others.
+}
+\CVItem
+{
+\uhref{https://sichangheagentvoicechat.github.io/}{Voice control} for 
+    \uhref{https://github.com/SichangHe/agent_manager}{an agent manager},
+    \uhref{https://github.com/SichangHe/tokio_gen_server}{Elixir-style async Rust},
+    \uhref{https://github.com/SichangHe/rust_build_eval}{efficient Rust environment},
+    \uhref{https://github.com/SichangHe/TeamTypeV}{collaborative editor}.
+}
+\CVItemListEnd
+
+\CVSubHeadingListEnd
+
+\section{Outreach}
+\begin{itemize}
+    \item Chinese Editor \& Translator at DKU Intersections Journal\hfill
+    Jun. 2021 -- Aug. 2021\\{\small
+    Co-translated three English articles into Chinese;
+    reviewed and edited multiple articles and
+    \uhref{https://sites.duke.edu/intersections/}{Intersections' website}.
+    }
+\end{itemize}
+
+\section{Skills}
+\begin{itemize}[leftmargin=0.5cm, label={}]
+    \item \textbf{Natural Language}\quad
+    Mandarin (native), Cantonese (fluent).
+    \item \textbf{Programming Language}
+    \begin{itemize}\small
+        \item Invested and proficient: Rust, Python, Elixir, JavaScript.
+        \item Used in projects:
+        Kotlin, Dart, Swift, Ruby, Java, Lua, TypeScript,
+        Svelte, HTML, CSS, C, SQL, Racket, \LaTeX{}, PL/pgSQL.
+        \item Familiar: C++, Bash, Julia, Go, Erlang, Gleam, Mathematica,
+        MATLAB, Scala, R.
+    \end{itemize}
+    \item \textbf{Concurrency}\quad
+    Event-loop in Rust Tokio, JavaScript, Dart, Swift; Kotlin coroutines;
+    Elixir/OTP processes.
+\end{itemize}
+\end{document}
