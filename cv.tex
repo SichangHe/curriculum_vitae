@@ -15,14 +15,25 @@
 \newfontfamily\digitfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,
     BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,
     Numbers=Lining,Scale=\digitscale]
+\ifdefined\XeTeXinterchartokenstate % only XeLaTeX can enlarge digits this way; LuaLaTeX (ltxp preview) skips it
 \XeTeXinterchartokenstate=1
 \newXeTeXintercharclass\DigitClass
-\count255=`0 \loop\XeTeXcharclass\count255=\DigitClass\ifnum\count255<`9 \advance\count255 by 1 \repeat
+\XeTeXcharclass`\0=\DigitClass
+\XeTeXcharclass`\1=\DigitClass
+\XeTeXcharclass`\2=\DigitClass
+\XeTeXcharclass`\3=\DigitClass
+\XeTeXcharclass`\4=\DigitClass
+\XeTeXcharclass`\5=\DigitClass
+\XeTeXcharclass`\6=\DigitClass
+\XeTeXcharclass`\7=\DigitClass
+\XeTeXcharclass`\8=\DigitClass
+\XeTeXcharclass`\9=\DigitClass
 \XeTeXcharclass`\%=\DigitClass
 \XeTeXinterchartoks 0 \DigitClass = {\begingroup\digitfont}
 \XeTeXinterchartoks 4095 \DigitClass = {\begingroup\digitfont}
 \XeTeXinterchartoks \DigitClass 0 = {\endgroup}
 \XeTeXinterchartoks \DigitClass 4095 = {\endgroup}
+\fi
 % Libertinus mangles the LaTeX logo; typeset it in Latin Modern (Computer Modern's XeLaTeX version).
 \let\origLaTeX\LaTeX
 \renewcommand{\LaTeX}{{\fontfamily{lmr}\selectfont\origLaTeX}}
@@ -185,18 +196,13 @@ Networked Systems Lab (NSL), University of Southern California\hfill
 \CVItemListEnd
 
 \CVSubheadingFrame
-{\textbf{Duke Kunshan University (DKU) \& Duke University Dual Degree}&
+{\textbf{Duke University}&
     Aug. 2020 -- May 2024\\
-    \small B.S. in Data Science (by DKU) \&&
-    Kunshan, China \&\\
-    \small \uhref{https://github.com/SichangHe/sichanghe.github.io/files/15386186/duke_diploma.pdf}
-    {B.S. in Interdisciplinary Studies} (Subplan: Data Science, by Duke)&
-    Durham, NC
+% https://github.com/SichangHe/sichanghe.github.io/files/15386186/duke_diploma.pdf
+\small B.S. in Interdisciplinary Studies (CS, Data Science, Applied Mathematics)&
+    Kunshan, China \& Durham, NC
 }
 \CVItemListStart
-\CVItem
-{Completed most required courses for CS and Mathematics majors.
-}
 \CVItem
 {Select courses with projects:
     \begin{itemize}
@@ -226,7 +232,7 @@ Networked Systems Lab (NSL), University of Southern California\hfill
 }
 \CVItemListStart
 \CVItem
-{Chemistry Olympiad competition team; Biology Olympiad competition team.
+{Biology and Chemistry Olympiad.
 }
 \CVItemListEnd
 
@@ -248,7 +254,7 @@ Networked Systems Lab (NSL), University of Southern California\hfill
 \CVSubHeadingListStart
 \CVSubheading {Research Assistant}{Aug.
 2024 -- present} {\uhref{https://nsl.usc.edu/}{Networked Systems Lab}, USC}
-{Advisor: \uhref{https://www.harsha.usc.edu/}{Harsha V. Madhyastha}}
+{Advisors: \uhref{https://www.harsha.usc.edu/}{Harsha V. Madhyastha} \& \uhref{https://govindan.usc.edu/}{Ramesh Govindan}}
 \CVItemListStart
 \CVItem {\textbf{How much of the web is now written by LLMs?}
     Single-handedly built the \first{} rigorous measurement to answer it:
@@ -276,7 +282,7 @@ Networked Systems Lab (NSL), University of Southern California\hfill
 \CVSubheading {Agentic Formal Verification for Rust/Verus}{Jun.
 2026 -- Oct. 2026}
 {\uhref{https://www.businesswire.com/news/home/20260205795947/en/CORRECTING-and-REPLACING-Backed-by-OpenAI-Tesla-and-SpaceX-Investors-Midas-Is-Building-Mathematical-Infrastructure-to-Secure-AI-Systems}{Midas
-Intelligence Inc.} (math-for-AI startup), San Francisco (Remote)}{}
+Intelligence Inc.} Startup backed by Valor Equity Partners and Nova Global}{San Francisco}
 \CVItemListStart
 \CVItem {\textbf{Invented the company's software story:}
     achieve both development velocity and reliability via agents and
@@ -347,7 +353,7 @@ observed interdomain routes match routing policies with RPSLyzer;
 
 \CVSubheading {Research Assistant, Mobile Federated Learning (FL)} {Mar.
 2023 -- May 2024} {\uhref{https://github.com/FedCampus}{The FedCampus Team},
-    EdgeIntelligence Lab, DKU
+    EdgeIntelligence Lab, Duke
 }{Advisor: \uhref{https://luobing1008.github.io/}{Bing Luo}}
 \CVItemListStart
 \CVItem {\textbf{Can phones train AI together, use private on-device data but
@@ -389,12 +395,12 @@ Consequently, got invited to speak at the Flower AI Summit.
 
 \CVSubheading
 {Research Assistant, Search Engine Research}{Dec. 2021 -- May 2023}
-{The Search So Team, DKU}{Advisor: Jiang Long}
+{The Search So Team, Duke}{Advisor: Jiang Long}
 \CVItemListStart
 \CVItem
 {Developed a feature-rich \uhref{https://github.com/SichangHe/scraper}
-    {open source web scraper} in async Rust to scrape DKU and
-    Duke intranet sites.
+    {open source web scraper} in async Rust to scrape Duke
+    intranet sites.
 }
 \CVItem
 {Improved backend HTML processing, frontend interface, and version control.
@@ -410,7 +416,7 @@ Consequently, got invited to speak at the Flower AI Summit.
 \section{Teaching Experience}
 \CVSubHeadingListStart
 \CVSubheadingFrame
-{\textbf{Teaching Assistant, Introduction to Programming, DKU}&
+{\textbf{Teaching Assistant, Introduction to Programming, Duke}&
     Nov. 2021 -- Mar. 2022
 }
 \CVItemListStart
@@ -422,7 +428,7 @@ Consequently, got invited to speak at the Flower AI Summit.
 \CVItemListEnd
 
 \CVSubheadingFrame
-{\textbf{Math \& CompSci. Tutor, Academic Resource Center, DKU}&
+{\textbf{Math \& CompSci. Tutor, Academic Resource Center, Duke}&
     May 2021 -- May 2022
 }
 \CVItemListStart
@@ -437,6 +443,7 @@ Consequently, got invited to speak at the Flower AI Summit.
 
 \section{Service}
 \begin{itemize}
+    \item Reviewer, The Web Conference (WWW)\hfill 2026
     \item Reviewer, IEEE Transactions on Network and Service Management
     (TNSM), 2 manuscripts\hfill 2026
 \end{itemize}
@@ -447,18 +454,18 @@ Consequently, got invited to speak at the Flower AI Summit.
     \item ACM Internet Measurement Conference (IMC) Student Travel Grant (Aug. 2024)
     \item \uhref{https://github.com/SichangHe/curriculum_vitae/files/15110729/scholar_athelete_award_DKU_running_club.pdf}
     {Senior Scholar-Athlete Award} through the Running Club,
-    DKU Athletics (Apr. 2024)
+    Duke Athletics (Apr. 2024)
 
     \item Silver Medal, International Genetically Engineered Machine (iGEM)
-    2022 DKU Team (Oct. 2022)\\{\small
+    2022 Duke Team (Oct. 2022)\\{\small
     Developed \uhref{https://github.com/SichangHe/igem-2022-dku-backup}
     {the team wiki} solely; helped non-technical members adopt Git;
     validated protein designs with modeling software.
     }
     \item Dean's List (Spring 2021) \&
     Dean's List with Distinction (Fall 2021, Fall 2022, Spring 2023),
-    DKU
-    \item Chancellor's Scholarship \& UGRD Entrance Scholarship, DKU
+    Duke
+    \item Chancellor's Scholarship \& UGRD Entrance Scholarship, Duke
     (merit-based, Fall 2020 -- Spring 2024)
 \end{itemize}
 
@@ -470,7 +477,15 @@ Consequently, got invited to speak at the Flower AI Summit.
 }
 \CVItemListStart
 \CVItem
-{\uhref{https://github.com/lzanini/mdbook-katex}{mdBook-KaTeX}, a math expression preprocessor for
+{
+\uhref{https://sichangheagentvoicechat.github.io/}{Voice control} for 
+    \uhref{https://github.com/SichangHe/agent_manager}{a custom agent harness},
+    \uhref{https://github.com/SichangHe/tokio_gen_server}{Elixir-style async Rust},
+    \uhref{https://github.com/SichangHe/rust_build_eval}{efficient Rust environment},
+    formally verified \uhref{https://github.com/SichangHe/TeamTypeV}{collaborative editor}.
+}
+\CVItem
+{[Pre-ChatGPT] \uhref{https://github.com/lzanini/mdbook-katex}{mdBook-KaTeX}, a math expression preprocessor for
     \uhref{https://github.com/rust-lang/mdBook}{mdBook} with
     over 200k downloads on crates.io.
     \uhref{https://github.com/lzanini/mdbook-KaTeX/issues/37}{Took over
@@ -478,19 +493,11 @@ Consequently, got invited to speak at the Flower AI Summit.
     Resolved 20+ old issues, added features, improved speed 10$\times$.
 }
 \CVItem
-{Contributed to
+{[Pre-ChatGPT] Contributed to
     \uhref{https://github.com/rust-lang/mdBook}{mdBook},
     \uhref{https://github.com/cargo-bins/cargo-binstall}{cargo-binstall},
     \uhref{https://github.com/Byron/pulldown-cmark-to-cmark}{pulldown-cmark-to-cmark},
     and others.
-}
-\CVItem
-{
-\uhref{https://sichangheagentvoicechat.github.io/}{Voice control} for 
-    \uhref{https://github.com/SichangHe/agent_manager}{an agent manager},
-    \uhref{https://github.com/SichangHe/tokio_gen_server}{Elixir-style async Rust},
-    \uhref{https://github.com/SichangHe/rust_build_eval}{efficient Rust environment},
-    \uhref{https://github.com/SichangHe/TeamTypeV}{collaborative editor}.
 }
 \CVItemListEnd
 
@@ -498,7 +505,7 @@ Consequently, got invited to speak at the Flower AI Summit.
 
 \section{Outreach}
 \begin{itemize}
-    \item Chinese Editor \& Translator at DKU Intersections Journal\hfill
+    \item Chinese Editor \& Translator at Duke Intersections Journal\hfill
     Jun. 2021 -- Aug. 2021\\{\small
     Co-translated three English articles into Chinese;
     reviewed and edited multiple articles and
@@ -522,5 +529,7 @@ Consequently, got invited to speak at the Flower AI Summit.
     \item \textbf{Concurrency}\quad
     Event-loop in Rust Tokio, JavaScript, Dart, Swift; Kotlin coroutines;
     Elixir/OTP processes.
+    \item \textbf{Formal Verification}\quad
+    Verus, Kani, Lean.
 \end{itemize}
 \end{document}
