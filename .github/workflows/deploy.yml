@@ -32,10 +32,19 @@ jobs:
         run: |
           git config --global user.name "SichangHe"
           git config --global user.email "sichanghe@users.noreply.github.com"
-      - name: Generate dummy Markdown version
-        uses: docker://pandoc/core:latest
-        with:
-          args: -s index.html --to plain -o cv.md
+      - name: Generate Markdown version for the search of sichanghe.github.io
+        # From the PDF: in index.html, most letters are private-use codes.
+        # -H cuts off the page footers.
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils
+          sections=$(sed -n 's/^\\section{\(.*\)}$/\1/p' cv.tex | paste -sd '|')
+          {
+            printf '# Curriculum Vitae\n\n'
+            pdftotext -x 0 -y 0 -W 612 -H 730 -nopgbrk cv.pdf - |
+              sed -E "s/^($sections|Publications)\$/\n## \1\n/; s/^• /- /; s/^◦ /    - /"
+          } > cv.md
+          grep -q '^## Education' cv.md
       - name: Move files in place for upload
         run: |
           mkdir _site
